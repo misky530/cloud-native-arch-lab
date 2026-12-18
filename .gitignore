@@ -1,0 +1,28 @@
+# Security: Never commit cluster credentials, certs, or secrets to this public repo!
+kubeconfig
+*.kubeconfig
+.kube/
+*.pem
+*.key
+*.crt
+*.csr
+*.srl
+pki/
+.env
+.env.*
+!.env.example
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Lab temp artifacts & binaries
+tmp/
+.chaos-state/
+*.tar.gz
+*.tgz
+etcd-snapshot*.db

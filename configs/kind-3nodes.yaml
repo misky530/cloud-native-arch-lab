@@ -1,0 +1,21 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: arch-lab
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # 安全设计：强制仅绑定 127.0.0.1，配合 VS Code Remote-SSH 端口转发或 Tailscale 访问，杜绝云服务器公网裸奔
+      - containerPort: 30080
+        hostPort: 8080
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      - containerPort: 30443
+        hostPort: 8443
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+  - role: worker
+    labels:
+      workload-tier: app
+  - role: worker
+    labels:
+      workload-tier: data
